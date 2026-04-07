@@ -18,18 +18,40 @@ function switchTab(tab) {
   const off = 'border:2px solid var(--border);background:transparent;color:var(--muted);';
   document.getElementById('tabBail').style.cssText += isBail ? on : off;
   document.getElementById('tabLaw').style.cssText  += isBail ? off : on;
+  // Clear validation highlights on tab switch
+  document.querySelectorAll('#growthForm input, #growthForm select').forEach(el => {
+    el.style.borderColor = '';
+  });
 }
 
 // ─── OPEN / CLOSE FORM MODAL ──────────────────────
 function openForm() {
+  // Reset to form view in case Calendly was showing from a previous submit
+  document.getElementById('formContent').style.display = '';
+  document.getElementById('formCalendly').classList.remove('active');
+  document.getElementById('formModal').style.maxWidth = '';
+
   document.getElementById('formOverlay').classList.add('active');
   document.body.style.overflow = 'hidden';
+  document.getElementById('fName').focus();
   trackEvent('cta_clicked');
 }
 
 function closeForm() {
   document.getElementById('formOverlay').classList.remove('active');
   document.body.style.overflow = '';
+
+  // Reset form state
+  document.getElementById('growthForm').reset();
+  updateProgress();
+  // Clear any validation highlights
+  document.querySelectorAll('#growthForm input, #growthForm select').forEach(el => {
+    el.style.borderColor = '';
+  });
+  // Re-enable submit button
+  const btn = document.querySelector('.form-submit');
+  btn.disabled = false;
+  btn.textContent = 'Check My Market Availability →';
 }
 
 function handleOverlayClick(e) {
@@ -115,20 +137,31 @@ document.getElementById('growthForm').addEventListener('submit', function(e) {
   .then(response => {
     if (!response.ok) throw new Error('Form submission failed');
     trackEvent('form_submitted');
-    showCalendly(formData.name, formData.email);
+    showCalendly(formData.name, formData.email, true);
   })
   .catch(() => {
     // Still show Calendly even if email fails — don't lose the lead
     trackEvent('form_submitted');
-    showCalendly(formData.name, formData.email);
+    showCalendly(formData.name, formData.email, false);
   });
 });
 
 // ─── SHOW CALENDLY EMBED ─────────────────────────
-function showCalendly(name, email) {
+function showCalendly(name, email, success) {
   // Hide form, show Calendly container
   document.getElementById('formContent').style.display = 'none';
   document.getElementById('formCalendly').classList.add('active');
+
+  // Show status message
+  const statusEl = document.getElementById('formStatus');
+  if (success) {
+    statusEl.textContent = '✓ Your information was received.';
+    statusEl.style.color = '#4ade80';
+  } else {
+    statusEl.textContent = 'We hit a snag saving your info, but go ahead and book your call — we'll follow up.';
+    statusEl.style.color = '#fb923c';
+  }
+  statusEl.style.display = 'block';
 
   // Expand modal for calendar
   document.getElementById('formModal').style.maxWidth = '700px';
@@ -151,6 +184,9 @@ function showCalendly(name, email) {
 
 // ─── BASIC ANALYTICS HELPER ──────────────────────
 function trackEvent(name) {
+  try {
+    if (typeof gtag !== 'undefined') gtag('event', name, { event_category: 'funnel' });
+  } catch(e) {}
   try {
     if (typeof fbq !== 'undefined') fbq('trackCustom', name);
   } catch(e) {}

@@ -130,6 +130,13 @@ section { padding-block: 80px; }
   display: flex;
   align-items: center;
   gap: 7px;
+  cursor: pointer;
+  font-family: var(--ff-body);
+  transition: background 0.2s, border-color 0.2s;
+}
+.nav-badge:hover {
+  background: rgba(249,115,22,0.2);
+  border-color: var(--o);
 }
 .nav-badge::before {
   content: '';
@@ -790,7 +797,10 @@ footer a:hover { color: var(--v-lt); }
   box-shadow: 0 -8px 40px rgba(124,58,237,0.2);
 }
 .sticky-bar .btn-primary { width: 100%; font-size: 14px; padding: 14px; }
-@media (max-width: 600px) { .sticky-bar { display: block; } }
+@media (max-width: 600px) {
+  .sticky-bar { display: block; }
+  footer { padding-bottom: 70px; }
+}
 
 /* ──────────────────────────────────────────
    PAGE FADE-IN

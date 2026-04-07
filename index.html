@@ -5,10 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PeakScale Legal | We Scale Bond Companies and Law Firms into The Millions</title>
   <meta name="description" content="The only law firm consulting framework built from a real $5.3M exit. Apply for your free 12-month growth plan today." />
+  <link rel="canonical" href="https://grow.peakscalelegal.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://grow.peakscalelegal.com/" />
+  <meta property="og:title" content="PeakScale Legal | We Scale Bond Companies and Law Firms into The Millions" />
+  <meta property="og:description" content="The only law firm consulting framework built from a real $5.3M exit. Apply for your free 12-month growth plan today." />
+  <meta property="og:image" content="https://grow.peakscalelegal.com/logomenu.png" />
+  <meta property="og:site_name" content="PeakScale Legal" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="PeakScale Legal | We Scale Bond Companies and Law Firms into The Millions" />
+  <meta name="twitter:description" content="The only law firm consulting framework built from a real $5.3M exit. Apply for your free 12-month growth plan today." />
+  <meta name="twitter:image" content="https://grow.peakscalelegal.com/logomenu.png" />
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YDTEQ6ESRE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YDTEQ6ESRE');
+  </script>
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "PeakScale Legal",
+    "url": "https://grow.peakscalelegal.com",
+    "description": "Growth consulting for bail bond companies and law firms. Built from a real $5.3M exit. One client per market.",
+    "email": "info@peakscalelegal.com",
+    "areaServed": {
+      "@type": "Country",
+      "name": "United States"
+    },
+    "serviceType": ["Legal Marketing", "Law Firm Consulting", "Bail Bond Marketing", "SEO for Law Firms"],
+    "knowsAbout": ["Bail Bonds", "Law Firm Growth", "Legal SEO", "Google Maps 3-Pack"],
+    "sameAs": [
+      "https://peakscalelegal.com"
+    ]
+  }
+  </script>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://assets.calendly.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
@@ -24,8 +70,8 @@
   <!-- ── NAV ───────────────────────────────── -->
   <nav>
     <div class="nav">
-      <img src="logomenu.png" alt="PeakScale Legal" class="nav-logo-img" />
-      <div class="nav-badge">Check Market Availability</div>
+      <img src="logomenu.png" alt="PeakScale Legal — Growth Consulting for Bail Bondsmen and Law Firms" class="nav-logo-img" />
+      <button class="nav-badge" onclick="openForm()">Check Market Availability</button>
     </div>
   </nav>
 
@@ -49,7 +95,7 @@
         <button class="btn-primary" onclick="openForm()">
           Claim Your Market. Free Analysis →
         </button>
-        <button class="btn-ghost" onclick="openForm()">
+        <button class="btn-ghost" onclick="document.querySelector('.process').scrollIntoView({behavior:'smooth'})">
           See How It Works
         </button>
       </div>
@@ -239,7 +285,7 @@
 
   <!-- ── FOOTER ─────────────────────────────── -->
   <footer>
-    <p>© 2026 PeakScale Legal. All Rights Reserved. &nbsp;·&nbsp; <a href="https://peakscalelegal.com">peakscalelegal.com</a> &nbsp;·&nbsp; <a href="/cdn-cgi/l/email-protection#92f6e1fffbe6fad2e2f7f3f9e1f1f3fef7fef7f5f3febcf1fdff"><span class="__cf_email__" data-cfemail="dfbbacb2b6abb79fafbabeb4acbcbeb3bab3bab8beb3f1bcb0b2">[email&#160;protected]</span></a></p>
+    <p>© 2026 PeakScale Legal. All Rights Reserved. &nbsp;·&nbsp; <a href="https://peakscalelegal.com">peakscalelegal.com</a> &nbsp;·&nbsp; <a href="mailto:info@peakscalelegal.com">info@peakscalelegal.com</a></p>
     <p style="margin-top: 6px; font-size: 12px;">This page is intended for qualified law firm owners and bail bond companies. Results vary based on market, competition, and effort.</p>
   </footer>
 
@@ -250,7 +296,7 @@
 
   <!-- ── APPLICATION FORM OVERLAY ──────────── -->
   <div class="form-overlay" id="formOverlay" onclick="handleOverlayClick(event)">
-    <div class="form-modal" id="formModal">
+    <div class="form-modal" id="formModal" role="dialog" aria-modal="true" aria-labelledby="formTitle">
       <button class="form-close" onclick="closeForm()" aria-label="Close">×</button>
 
       <!-- Progress bar -->
@@ -262,7 +308,7 @@
 
       <!-- FORM CONTENT -->
       <div id="formContent">
-        <h2 class="form-title">Check Market Availability</h2>
+        <h2 class="form-title" id="formTitle">Check Market Availability</h2>
         <p class="form-sub">Tell us your market. We'll tell you if it's open and what it would take to own it.</p>
 
         <!-- Audience Toggle -->
@@ -413,6 +459,7 @@
       <!-- CALENDLY EMBED (shown after form submit) -->
       <div class="form-calendly" id="formCalendly">
         <h3 class="form-title" style="font-size:28px; margin-bottom:4px;">You're In — Now Book Your Call</h3>
+        <p id="formStatus" style="display:none; font-size:13px; font-weight:600; margin-bottom:12px;"></p>
         <p class="form-sub" style="margin-bottom:20px;">Pick a time below. We'll walk you through exactly what dominance looks like in your market.</p>
         <div id="calendlyEmbed"></div>
       </div>
@@ -421,7 +468,6 @@
   </div>
 
   <!-- ── SCRIPTS ────────────────────────────── -->
-  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
   <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
   <script src="main.js"></script>
 
